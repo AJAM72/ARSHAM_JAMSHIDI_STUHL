@@ -32,10 +32,6 @@ public class Stuhl
     {
       this.farbe = farbe;  
     }
-    public void setHoehe(int hoehe)
-    {
-        this.hoehe = hoehe;
-    }
     public void setDrehbar(boolean drehbar)
     {
         this.drehbar = drehbar;
@@ -44,9 +40,9 @@ public class Stuhl
     {
         return farbe;
     }
-    public String getHoehe()
+    public int getHoehe()
     {
-        return hoehe + " cm";
+        return hoehe;
     }
     public boolean getDrehbar()
     {
@@ -54,14 +50,21 @@ public class Stuhl
     }
     public void printstuhl()
     {
-       // System.out.println("schwarz"+ " " + "Stuhl:" + "45cm"+ "-" + "true");
-        System.out.println(getHoehe() + " " + getFarbe()+ " " + getDrehbar() );
+        System.out.println(getHoehe() + "cm " + " " + getFarbe()+ " " + getDrehbar() );
     }
-    public void setHoehe()
+    public void setHoehe(int hoehe)
     {
-        if ((hoehe >=30 )&& (hoehe <=50))
+      if (hoehe < 20) {
+        System.out.println("Die Stuhlhoehe ist zu niedrig.");
+        this.hoehe = 20;
+       } else if (hoehe > 120) {
+        System.out.println("Die Stuhlhoehe ist zu hoch.");
+        this.hoehe = 120;
+       } else {
         this.hoehe = hoehe;
+       }
     }
+  
     public int berechne(int x, int y)
     {
         int z;
@@ -73,6 +76,12 @@ public class Stuhl
         int e;
         e = berechne(b, 5) + berechne(a, c) + berechne(c, b);
         return e;
+    }
+    public void printStuhl()
+    {
+      System.out.println("Farbe: " + farbe);
+      System.out.println("Hoehe: " + hoehe + " cm");
+      System.out.println("Drehbar: " + drehbar);
     }
 
 }
